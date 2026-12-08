@@ -1,4 +1,4 @@
 def cost(quantity, rate):
     return quantity * rate
 
-print(cost(3, 5))
+print(cost(3, 7))
