@@ -51,6 +51,9 @@ def main():
         elif choice == "0":
             break
 
+        else:
+            print("Unknown option")
+
 
 if __name__ == "__main__":
     main()
