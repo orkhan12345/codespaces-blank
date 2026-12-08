@@ -2,39 +2,77 @@
 
 ## Purpose of the program
 
-The purpose of this program is to help users record,
-organize and monitor their daily expenses.
+Expense Register is a Python application that allows
+users to record expenses, calculate their total spending
+and store expense data for future use.
 
 ## Requirements and acceptance criteria
 
-- The user can add a new expense.
-- Each expense has a name, category and amount.
-- The program displays all recorded expenses.
-- The program calculates the total amount spent.
-- Negative amounts and invalid inputs are rejected.
-- Expenses are saved to a file and loaded when restarted.
+- Add expenses in cents.
+- Calculate and display total expenses.
+- Save expenses automatically to a text file.
+- Load saved expenses when the program restarts.
+- Reject zero, negative and non-numeric amounts.
+- Handle unknown menu options.
+- Handle damaged data files without overwriting them.
+- Keep private expense data out of GitHub.
 
 ## Increment plan
 
-1. Create a basic menu and program structure.
-2. Implement the function for adding expenses.
-3. Display expenses and calculate the total.
+1. Create the project structure and README.
+2. Implement the basic menu and total function.
+3. Implement persistent data storage.
 4. Add input validation and error handling.
-5. Implement saving and loading expenses.
-6. Write tests and verify the final program.
+5. Integrate the program and automated tests.
+6. Complete documentation and publish the final version.
 
 ## How to run
 
-Open the project folder in Codespaces and run:
+Open the expense-register folder in the terminal.
 
-python3 main.py
+Run the application:
+
+    python3 main.py
+
+Menu options:
+
+- 1: Add an expense.
+- 2: Display total expenses.
+- 0: Exit the program.
 
 ## Tests
 
-- Add an expense of 20 and verify the total is 20.
-- Add expenses of 20 and 30 and verify the total is 50.
-- Check that negative amounts are rejected.
-- Check that invalid text input is handled correctly.
-- Check that an empty expense register has a total of 0.
-- Restart the program and verify that saved expenses
-  are loaded correctly.
+Run the automated tests:
+
+    python3 test_main.py
+
+Expected result: OK
+
+Test cases:
+
+| Test case | Expected result |
+|---|---|
+| Amount abc | Invalid amount |
+| Amount 0 | Invalid amount |
+| Amount -5 | Invalid amount |
+| Amount 250 | Accepted |
+| Total of 100 and 250 | 350 |
+| Empty expense list | 0 |
+| Save and load expenses | Same values |
+| Unknown menu option | Unknown option |
+| Restart application | Saved data retained |
+
+## Project files
+
+- main.py - Main application.
+- test_main.py - Automated tests.
+- README.md - Project documentation.
+- .gitignore - Excludes private and temporary data.
+
+## Technologies used
+
+- Python 3
+- Git and GitHub
+- GitHub Codespaces
+- Visual Studio Code
+- Markdown
