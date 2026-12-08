@@ -1,6 +1,17 @@
 def total(expenses):
     return sum(expenses)
 
+
+def amount(text):
+    try:
+        n = int(text)
+        if n > 0:
+            return n
+    except ValueError:
+        pass
+    return None
+
+
 def load(path):
     try:
         with open(path, encoding="utf-8") as file:
@@ -8,23 +19,38 @@ def load(path):
     except FileNotFoundError:
         return []
 
+
 def save(path, expenses):
     with open(path, "w", encoding="utf-8") as file:
-        for amount in expenses:
-            file.write(str(amount) + "\n")
+        for value in expenses:
+            file.write(str(value) + "\n")
 
-expenses = load("expenses.txt")
 
-while True:
-    choice = input("1 add, 2 total, 0 exit: ")
+def main():
+    try:
+        expenses = load("expenses.txt")
+    except (ValueError, OSError):
+        print("Invalid data file")
+        return
 
-    if choice == "1":
-        cents = int(input("Cents: "))
-        expenses.append(cents)
-        save("expenses.txt", expenses)
+    while True:
+        choice = input("1 add, 2 total, 0 exit: ")
 
-    elif choice == "2":
-        print(total(expenses))
+        if choice == "1":
+            result = amount(input("Cents: "))
 
-    elif choice == "0":
-        break
+            if result is None:
+                print("Invalid amount")
+            else:
+                expenses.append(result)
+                save("expenses.txt", expenses)
+
+        elif choice == "2":
+            print(total(expenses))
+
+        elif choice == "0":
+            break
+
+
+if __name__ == "__main__":
+    main()
