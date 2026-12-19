@@ -1,33 +1,83 @@
 # Expense Register
 
-## Project Goal
-Create a Python application for recording expenses,
-calculating totals, and saving data between sessions.
+## Project Overview
 
-## Acceptance Criteria
-- Expenses must be positive integers in cents.
-- Adding 100 and 250 cents must give a total of 350.
-- The menu must repeat until the user selects Exit.
-- Invalid options must not terminate the program.
-- Zero, negative and invalid amounts must be rejected.
-- Saved expenses must remain available after restarting.
-- Test data must be separate from personal expense data.
+This Python application allows users to record expenses,
+calculate total spending and store data between sessions.
 
-## Project Plan
+## Requirements
 
-| Increment | Task | Expected Result |
-|---|---|---|
-| P01 | Requirements and planning | Published README |
-| P02 | Menu and expense register | Working menu |
-| P03 | File persistence | Data saved and loaded |
-| P04 | Input validation | Invalid inputs rejected |
-| P05 | Integration and testing | Passing tests |
-| P06 | Documentation and handover | Completed application |
+- Python 3
+- Terminal or GitHub Codespaces
+- No external libraries required
 
-## Test Cases
-- Add 100 and 250: total is 350.
-- Add 0 or -50: input is rejected.
-- Enter letters: error message is displayed.
-- Select an unknown option: menu continues.
-- Restart the program: saved expenses are restored.
-- Select 0: program exits.
+## Run
+
+From the repository root, execute:
+
+```bash
+cd 19-final-project
+python3 main.py
+```
+
+## Menu
+
+- 1: Add an expense
+- 2: Display total expenses
+- 0: Exit the application
+
+Unknown options and invalid amounts display an error message
+without terminating the menu.
+
+## Data Format
+
+Expenses are stored as positive integer cents in expenses.txt.
+Each line contains one amount using UTF-8 encoding.
+Data is loaded at startup and saved after each valid addition.
+
+Private expense files are excluded through .gitignore.
+
+## Tests
+
+Run the automated tests:
+
+```bash
+python3 test_main.py
+```
+
+Expected output: OK
+
+| Test case | Expected result |
+|---|---|
+| Add 100 and 250 | 350 |
+| Empty expense list | 0 |
+| Invalid text: abc | Rejected |
+| Zero amount | Rejected |
+| Negative amount | Rejected |
+| Unknown menu option | Menu continues |
+| Restart application | Saved data restored |
+| Missing data file | Empty expense list |
+
+## Limitations
+
+- The application uses a command-line interface.
+- Expenses do not include categories or dates.
+- Editing and deleting expenses are not supported.
+- Data is stored locally in a text file.
+- File saving is not atomic.
+- Multiple users are not supported.
+
+## Project History
+
+| Increment | Description |
+|---|---|
+| P01 | Requirements and project plan |
+| P02 | Functions, a list and a menu |
+| P03 | Persistent data |
+| P04 | Validation and error handling |
+| P05 | The integrated project and tests |
+| P06 | README and handing in the project |
+
+## Repository
+
+https://github.com/orkhan12345/codespaces-blank
