@@ -1,5 +1,5 @@
 fn main() {
-    let x = -5;
+    let x = 0;
 
     if x > 0 {
         println!("Positive");
